@@ -1428,6 +1428,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-github-cross-repo-issues-without-projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    跨 repo 集中看 issue：不用 Projects 看板也不用 token
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-claude-agent-sdk-yanked-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    claude-agent-sdk 舊版被 yank 並從 PyPI 刪除：不能釘舊版，而且 SDK 用的是自己內附的 CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-cloud-runtime-eol-vs-decommission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime EOL ≠ 平台停用日：Google Cloud Run／Functions 的 deprecation 與 decommission
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3492,7 +3576,7 @@
   <span class="md-ellipsis">
     
   
-    Web 反爬蟲機制分層解析：從 User-Agent 到 TLS 指紋
+    Web 反爬蟲機制分層解析：從 User-Agent、TLS 指紋到 JS 挑戰
   
 
     
@@ -3926,6 +4010,118 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-secret-encrypted-diagnosis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不讀出 secret 也能判斷 Actions secret 裡放的是哪種 token：公鑰加密診斷法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-gh-auth-token-as-actions-secret-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    把 gh auth token 存成 Actions secret 的風險：權限、攻擊路徑、收尾與 PAT 到期日
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-pinning-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions 版本鎖定 2026：lockfile、釘 SHA 與 Dependabot 怎麼選
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-bundled-ca-store-emudhra-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自帶根憑證清單的工具不會跟著系統更新：從 eMudhra CA 外洩事件盤點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4114,6 +4310,28 @@
     <span class="md-ellipsis">
       
         遷移注意事項
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2026-10-meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        後續踩雷（2026-10）：累積式 meta 還是被洗掉，資料靜默遺失
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修正方向
       
     </span>
   </a>
@@ -5142,6 +5360,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#2026-10-meta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        後續踩雷（2026-10）：累積式 meta 還是被洗掉，資料靜默遺失
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修正方向
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5183,6 +5423,13 @@
       
       
       
+        <a href="../../tags/#tag:python" class="md-tag">python</a>
+      
+    
+      
+      
+      
+      
         <a href="../../tags/#tag:system-design" class="md-tag">system-design</a>
       
     
@@ -5199,6 +5446,9 @@
 <li><strong>cron + git push 的隱性成本</strong>：需要 SSH key 管理（WSL2 cron 環境拿不到 ssh-agent）、CI/CD 觸發、merge conflict 風險。改走 KV 後 cron 只需 wrangler CLI，零 git 操作</li>
 <li><strong>meta 索引必須是累積式的</strong>：如果用資料層取代靜態索引檔，meta 記錄要從「只存最新一批」改為「讀取→合併→寫回」，否則遷移後會遺失歷史資料</li>
 <li><strong>獨立資料 repo 不是解法</strong>：如果問題是「cron 無法 git push」，搬到另一個 repo 問題還是一樣。有後端就直接用後端</li>
+<li><strong>（2026-10 後續）讀取失敗不能當成「沒資料」</strong>：讀 KV 的函式在「key 不存在」和「wrangler 失敗」時都回 <code>None</code>，呼叫端當成空索引重寫，累積式 meta 還是被洗掉</li>
+<li><strong>（2026-10 後續）進度標記只能在寫入全部成功後才往前推</strong>：上傳失敗卻照樣更新「已處理到哪天」，那幾天就永遠不會重試，資料靜默遺失好幾週</li>
+<li><strong>cron 裡的 wrangler 要用 API token</strong>：非互動環境沒辦法跑 <code>wrangler login</code> 重新登入，會報 <code>it's necessary to set a CLOUDFLARE_API_TOKEN environment variable</code></li>
 </ul>
 <h2 id="_2">背景<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>dev-diary 專案原本用雙軌架構：公開版日報寫成靜態 JSON 由 cron git push 部署，私密版走 KV API。cron 在 WSL2 環境下無法取得 SSH agent，導致 git push 失敗、網站停止更新。</p>
@@ -5235,6 +5485,45 @@
 <li>舊的 <code>meta:latest</code> 只存最後一批上傳的 dates，不是累計列表。遷移時需要掃描所有 KV key 重建完整索引</li>
 <li>API middleware 從「無 token 就 401」改為「無 token 放行」，讓公開版資料不需認證即可存取</li>
 </ul>
+<h3 id="2026-10-meta">後續踩雷（2026-10）：累積式 meta 還是被洗掉，資料靜默遺失<a class="headerlink" href="#2026-10-meta" title="Permanent link">&para;</a></h3>
+<p>改走 KV 之後，網站一度只看得到最近一兩天，後來乾脆停在幾個月前。cron log 裡 <code>meta:latest</code> 的日期數反覆掉回 1～2。查下去有三個問題疊在一起：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>問題</th>
+<th>後果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>讀 KV 的 <code>kv_get</code> 在「key 不存在」和「wrangler 執行失敗」時都回 <code>None</code>，呼叫端寫成 <code>json.loads(raw) if raw else {}</code></td>
+<td>只要讀取失敗一次，就被當成「還沒有索引」，用這一批的一兩天覆蓋整份 meta</td>
+</tr>
+<tr>
+<td>2</td>
+<td>某天起 cron 裡每次 <code>wrangler kv key put</code> 都失敗，錯誤是 <code>In a non-interactive environment, it's necessary to set a CLOUDFLARE_API_TOKEN environment variable for wrangler to work</code></td>
+<td>原本靠 <code>wrangler login</code> 的 OAuth 憑證不再能用（最可能是失效後需要重新登入，但 cron 沒辦法互動）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>上傳函式忽略每個 put 的結果，最後一律回傳成功，主程式就更新本機的「已處理到哪天」進度</td>
+<td>失敗的日期永遠不會重試。三週的摘要已經生成（模型費用也花了），卻沒寫進 KV</td>
+</tr>
+</tbody>
+</table>
+<p>上面〈遷移注意事項〉講的「meta 要讀取→合併→寫回」方向是對的，但 IO wrapper 把失敗偽裝成「沒資料」，合併邏輯照樣把歷史洗掉。</p>
+<h3 id="_5">修正方向<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>IO wrapper 要分三態</strong>：有值、確定不存在、失敗。失敗就丟例外或回傳可區分的錯誤，絕不能跟「空」共用同一個值</li>
+<li><strong>進度標記只在全部寫入成功後才推進</strong>：任何一筆失敗，這一輪就不更新進度，下次整批重跑。寫入本身要冪等（同一天重寫不會出錯），重試才安全</li>
+<li><strong>索引要單調</strong>：新索引的筆數比舊的少就拒絕寫入；索引要能從個別資料 key 重建；API 讀不到索引時改用 LIST 列出 key 當備援</li>
+<li><strong>cron 用 API token</strong>：在環境變數放權限最小的 <code>CLOUDFLARE_API_TOKEN</code>，不依賴互動式登入</li>
+<li><strong>補一個新鮮度檢查</strong>：最新資料的日期太舊就主動通知。這次靜默了好幾週，就是因為失敗只寫在沒人看的 log 裡</li>
+<li><strong>補跑要設上限</strong>：停很久之後恢復，一次補跑太多天會一口氣花掉大量模型費用</li>
+</ol>
+<p>相關：<a href="../debugging-wrangler-unpinned-version-ci-auth-error/">CI 部署突然認證失敗？凶手是沒鎖版本的 wrangler，不是 token</a>（另一種 wrangler 認證錯誤）。</p>
 
 
 
@@ -5253,7 +5542,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume 857abe79-a1a0-440c-a2c2-1b79bcadc7b3</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume 1db645e7-1f9a-4e0b-9aff-136c51633d70</code></p>
 </div>
 
 

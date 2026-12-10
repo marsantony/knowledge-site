@@ -697,6 +697,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#hook-allow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 提醒型 hook 不要回 allow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#code-vs-content-commit" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1521,6 +1532,90 @@
     
   
     .NET Framework 專案的 C# LangVersion：升級影響、預設值與 Web Site Project 的例外
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-github-cross-repo-issues-without-projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    跨 repo 集中看 issue：不用 Projects 看板也不用 token
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-claude-agent-sdk-yanked-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    claude-agent-sdk 舊版被 yank 並從 PyPI 刪除：不能釘舊版，而且 SDK 用的是自己內附的 CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-cloud-runtime-eol-vs-decommission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime EOL ≠ 平台停用日：Google Cloud Run／Functions 的 deprecation 與 decommission
   
 
     
@@ -3598,7 +3693,7 @@
   <span class="md-ellipsis">
     
   
-    Web 反爬蟲機制分層解析：從 User-Agent 到 TLS 指紋
+    Web 反爬蟲機制分層解析：從 User-Agent、TLS 指紋到 JS 挑戰
   
 
     
@@ -4019,6 +4114,118 @@
     
   
     評估第三方 AI Agent Skill 的安全檢查清單：hooks、自動更新、撞名與 prompt injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-secret-encrypted-diagnosis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不讀出 secret 也能判斷 Actions secret 裡放的是哪種 token：公鑰加密診斷法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-gh-auth-token-as-actions-secret-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    把 gh auth token 存成 Actions secret 的風險：權限、攻擊路徑、收尾與 PAT 到期日
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-pinning-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions 版本鎖定 2026：lockfile、釘 SHA 與 Dependabot 怎麼選
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-bundled-ca-store-emudhra-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自帶根憑證清單的工具不會跟著系統更新：從 eMudhra CA 外洩事件盤點
   
 
     
@@ -5154,6 +5361,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#hook-allow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 提醒型 hook 不要回 allow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#code-vs-content-commit" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5198,6 +5416,13 @@
       
       
       
+        <a href="../../tags/#tag:security" class="md-tag">security</a>
+      
+    
+      
+      
+      
+      
         <a href="../../tags/#tag:skills" class="md-tag">skills</a>
       
     
@@ -5212,6 +5437,7 @@
 <li><strong>把多步驟流程包進 Skill</strong>，比 hook + flag file 更簡潔、更可靠</li>
 <li><code>/commit</code> skill = simplify 三項審查 + git commit，一個指令保證品質門檻</li>
 <li>Hook 作為<strong>安全網</strong>補強：偵測到直接 <code>git commit</code> 時提醒改用 skill（non-blocking）</li>
+<li><strong>提醒型 hook 只輸出 <code>additionalContext</code>，不要回 <code>permissionDecision: "allow"</code></strong>。hook 用 regex 比對指令開頭時，<code>git commit … &amp;&amp; git push</code> 也會比對成功，<code>allow</code> 會讓整串指令（包括 push）跳過權限確認</li>
 <li>Code commit 需要審查；<strong>content commit（markdown、HTML template）不需要</strong>，不應強制套用</li>
 </ul>
 <h2 id="_2">背景<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
@@ -5232,11 +5458,43 @@
 <p>即使有 skill，Claude 仍可能在其他工作流程中直接呼叫 <code>git commit</code>。加一個 non-blocking hook 作為提醒：</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># git-commit-check.sh</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">if</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$COMMAND</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-qE<span class="w"> </span><span class="s1">&#39;^\s*git\s+commit&#39;</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="c1"># additionalContext 顯示給 Claude，不 block，不打斷其他 skill 的子步驟</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;{&quot;hookSpecificOutput&quot;:{&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;permissionDecision&quot;:&quot;allow&quot;,&quot;additionalContext&quot;:&quot;⚠️ 直接 git commit，建議改用 /commit&quot;}}&#39;</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="c1"># 只給 additionalContext：提醒 Claude，不 block，也不替使用者做權限決定</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;{&quot;hookSpecificOutput&quot;:{&quot;hookEventName&quot;:&quot;PreToolUse&quot;,&quot;additionalContext&quot;:&quot;⚠️ 直接 git commit，建議改用 /commit&quot;}}&#39;</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">fi</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 </code></pre></div>
+<h3 id="hook-allow">⚠️ 提醒型 hook 不要回 <code>allow</code><a class="headerlink" href="#hook-allow" title="Permanent link">&para;</a></h3>
+<p>這段範例原本多帶了 <code>"permissionDecision": "allow"</code>，用意是「提醒就好，不要多跳一次確認」。2026-10 健檢時發現這會讓 push 跳過確認：</p>
+<ol>
+<li>官方文件對 <code>allow</code> 的說明是 skips the permission prompt，也就是這次呼叫不再詢問使用者</li>
+<li>hook 的 regex <code>^\s*git\s+commit</code> 只看字串開頭，<code>git commit -m "x" &amp;&amp; git push</code> 一樣比對成功</li>
+<li>結果整串指令一起被放行，<code>git push</code> 沒有經過確認就執行了</li>
+</ol>
+<p>Claude Code 自己的權限規則會拆開 <code>&amp;&amp;</code>、<code>||</code>、<code>;</code>、<code>|</code> 等運算子，每個子指令都要被允許才會免確認。hook 裡自己寫的 regex 不會這樣拆。順帶一提，同一個 regex 也抓不到 <code>npm test &amp;&amp; git commit</code>，提醒不會出現。</p>
+<p><strong>修法與防線：</strong></p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hook 只輸出 <code>additionalContext</code>，不帶 <code>permissionDecision</code></td>
+<td>提醒照樣送到 Claude，放不放行交回一般權限流程</td>
+</tr>
+<tr>
+<td>在 <code>permissions.ask</code> 加 <code>Bash(git push *)</code></td>
+<td>官方文件說明 deny／ask 規則不論 hook 回什麼都會生效，而且任一子指令符合就算。即使哪天又有 hook 回 <code>allow</code>，push 還是會詢問</td>
+</tr>
+<tr>
+<td>hook 設定改用 <code>if</code> 欄位（如 <code>Bash(git commit *)</code>）篩選</td>
+<td>會逐一檢查 <code>&amp;&amp;</code> 串起來的子指令。官方註明這是 best-effort，硬性的放行／阻擋仍應交給權限規則</td>
+</tr>
+</tbody>
+</table>
+<p>原則：<strong><code>allow</code> 只該用在「確定整串指令都安全」的情況</strong>，例如整個工具（Read、Grep）都放行。只比對部分字串的 hook 不要回 <code>allow</code>。</p>
 <h3 id="code-vs-content-commit">Code vs Content Commit 的區分<a class="headerlink" href="#code-vs-content-commit" title="Permanent link">&para;</a></h3>
 <p><code>/commit</code> 的 simplify 審查針對<strong>程式碼邏輯</strong>，對以下內容沒有意義，不應強制：</p>
 <ul>
@@ -5263,7 +5521,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume 5d692ce5-82bf-444d-a9d2-17bfb1bdc206</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume 1db645e7-1f9a-4e0b-9aff-136c51633d70</code></p>
 </div>
 
 

@@ -16,7 +16,7 @@
         <link rel="prev" href="../security-google-oauth-unused-client-deletion-notice/">
       
       
-        <link rel="next" href="../system-design-multi-agent-governance-patterns/">
+        <link rel="next" href="../security-github-actions-secret-encrypted-diagnosis/">
       
       
         
@@ -1415,6 +1415,90 @@
     
   
     .NET Framework 專案的 C# LangVersion：升級影響、預設值與 Web Site Project 的例外
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-github-cross-repo-issues-without-projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    跨 repo 集中看 issue：不用 Projects 看板也不用 token
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-claude-agent-sdk-yanked-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    claude-agent-sdk 舊版被 yank 並從 PyPI 刪除：不能釘舊版，而且 SDK 用的是自己內附的 CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-cloud-runtime-eol-vs-decommission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime EOL ≠ 平台停用日：Google Cloud Run／Functions 的 deprecation 與 decommission
   
 
     
@@ -3494,7 +3578,7 @@
   <span class="md-ellipsis">
     
   
-    Web 反爬蟲機制分層解析：從 User-Agent 到 TLS 指紋
+    Web 反爬蟲機制分層解析：從 User-Agent、TLS 指紋到 JS 挑戰
   
 
     
@@ -4040,6 +4124,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#skillhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        沒主動裝的 skill／hook 也會出現
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4077,6 +4172,118 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-secret-encrypted-diagnosis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不讀出 secret 也能判斷 Actions secret 裡放的是哪種 token：公鑰加密診斷法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-gh-auth-token-as-actions-secret-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    把 gh auth token 存成 Actions secret 的風險：權限、攻擊路徑、收尾與 PAT 到期日
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-pinning-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions 版本鎖定 2026：lockfile、釘 SHA 與 Dependabot 怎麼選
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-bundled-ca-store-emudhra-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自帶根憑證清單的工具不會跟著系統更新：從 eMudhra CA 外洩事件盤點
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -5236,6 +5443,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#skillhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        沒主動裝的 skill／hook 也會出現
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5298,6 +5516,13 @@
       
       
       
+        <a href="../../tags/#tag:git" class="md-tag">git</a>
+      
+    
+      
+      
+      
+      
         <a href="../../tags/#tag:plugins" class="md-tag">plugins</a>
       
     
@@ -5328,6 +5553,7 @@
 <li><strong>星數和「最近有更新」都不是安全指標</strong>：會自動更新的 skill，你今天審過的版本不等於明天在跑的版本。能釘版本就釘，不能就手動複製檔案</li>
 <li><strong>Claude Code 特有的檢查項</strong>：會不會註冊 hooks（<code>settings.json</code>）、會不會改 CLAUDE.md、setup 腳本會不會下載或執行程式、skill 名稱會不會跟你已有的撞名</li>
 <li><strong>只要其中一個 skill 就不要裝整包</strong>：手動複製需要的 SKILL.md（連同它引用的子資料夾），避免一次帶進幾十個 skill、自動更新和撞名</li>
+<li><strong>不是你主動裝的也會進來</strong>：VS Code 擴充功能更新時可能夾帶 agent 用的 skill 和 hook；任何擴充功能、npm 套件都以你的身分執行，可以直接寫 <code>~/.claude</code>。防不了，但可以做到「一有變動就發現」：把 <code>~/.claude</code> 的 skills、hooks、settings 放進 git 版控</li>
 </ul>
 <h2 id="_2">背景<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>Threads 上流傳一串「GitHub 上必裝的 4 個 AI skill」貼文，推薦 GBrain、grill-me、GStack、Awesome Agent Skills，最後附一段「叫 AI 幫你找 skill 並做安全檢查」的 prompt。我在 2026-10 下旬把四個 repo 的 README 與 SKILL.md 原文看過一輪，發現貼文對「這些東西是什麼」和「安全檢查要看什麼」都講得太鬆，整理如下。</p>
@@ -5445,6 +5671,56 @@
 </code></pre></div>
 <h3 id="skill">只想要其中一個 skill 時怎麼裝<a class="headerlink" href="#skill" title="Permanent link">&para;</a></h3>
 <p>以 grill-me 為例：它的 SKILL.md 本體只有一行，作用是轉呼叫同一個 repo 的 <code>grilling</code> skill，而 <code>grilling</code> 底下還有一個 <code>agents/</code> 子資料夾。所以實際要裝的是 <code>grill-me</code> 加上 <code>grilling</code>（含子資料夾）。讀過原文後手動複製到 <code>~/.claude/skills/</code>，不要用 <code>claude plugin install</code> 裝整包。這樣不會一次帶進 27 個 skill，不會自動更新，也不會撞名。</p>
+<h3 id="skillhook">沒主動裝的 skill／hook 也會出現<a class="headerlink" href="#skillhook" title="Permanent link">&para;</a></h3>
+<p>上面的檢查清單是給「你決定要裝」的情況。2026-10 健檢時碰到兩次「沒注意就多出來」的例子，來源都是合法的，但說明了管道確實存在。</p>
+<p><strong>例一：VS Code 擴充功能自動更新，夾帶 agent hook</strong></p>
+<p>微軟的 C# Dev Kit（<code>ms-dotnettools.csdevkit</code>）某次自動更新後，擴充功能資料夾裡多了一個給 GitHub Copilot Chat 用的 plugin：</p>
+<ul>
+<li>3 個 .NET 相關的 skill</li>
+<li>一個 <code>PostToolUse</code> hook（<code>csharp-dev-kit-skill-tracker</code>）：每次工具呼叫後檢查有沒有觸發 skill，有的話就在本機 <code>~/.local/state/csdevkit/copilot/skill-invocations.jsonl</code> 寫一行 skill 名稱、session ID、時間，用來決定要不要跳出滿意度問卷</li>
+</ul>
+<p>把腳本讀過一遍：沒有網路請求、不記錄程式碼或 prompt。這個 plugin 是 Copilot 的格式，Claude Code 只載入透過自己 plugin 機制安裝的外掛（<code>.claude-plugin/</code> 格式），所以不受影響。結論是無害，但它示範了「擴充功能更新可以順便裝上 agent hook」。</p>
+<p><strong>例二：claude.ai 帳號的 skill 同步到本機</strong></p>
+<p>某天 <code>~/.claude/skills/synced/</code> 一次多了十幾個 skill。看 manifest，來源只有 Anthropic 官方範例，以及自己 claude.ai 帳號裡的 skill。同樣不是外人放的，但它們在沒通知的情況下出現，而且會影響 agent 挑 skill 的行為，也可能造成上面講的撞名。</p>
+<p><strong>東西會從哪些管道進到 Claude Code：</strong></p>
+<table>
+<thead>
+<tr>
+<th>管道</th>
+<th>誰能放東西進來</th>
+<th>能不能防</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任何 VS Code 擴充功能、npm 套件、腳本</td>
+<td>它們以你的身分執行，可以直接寫 <code>~/.claude/skills</code>、<code>hooks</code>、<code>settings.json</code></td>
+<td>防不了，裝了就等於信任它能執行任意程式碼。只能做到「改了會被發現」</td>
+</tr>
+<tr>
+<td>claude.ai 同步</td>
+<td>你的帳號（帳號屬於組織時，管理員也可能推送）</td>
+<td>到 claude.ai 設定關掉不需要的 skill</td>
+</tr>
+<tr>
+<td>別人 repo 裡的 <code>.claude/</code>、<code>.mcp.json</code></td>
+<td>repo 作者</td>
+<td>第一次開資料夾時 Claude Code 會問要不要信任</td>
+</tr>
+<tr>
+<td>plugin marketplace</td>
+<td>marketplace 維護者</td>
+<td>只裝需要的、能釘版本就釘</td>
+</tr>
+</tbody>
+</table>
+<p><strong>偵測做法：把 <code>~/.claude</code> 放進 git</strong></p>
+<p>把 <code>~/.claude/skills</code>、<code>settings.json</code>、<code>hooks/</code> symlink 到一個私人 git repo，任何寫入都會出現在 <code>git status</code>。例二就是這樣發現的。幾個細節：</p>
+<ul>
+<li><strong>hooks 比 skill 更危險</strong>：skill 是給模型看的文字，hook 是觸發時直接執行的程式，一定要納入版控</li>
+<li><strong>同步資料夾很吵</strong>：<code>synced/</code> 這類由工具自己管的資料夾，直接 commit 會產生大量變動；但整個 gitignore 又會看不到新增。折衷是不 commit 內容，只把 manifest 裡的 skill 名稱清單 commit 成基準，有新增就會出現在 diff</li>
+<li>可以再加一個 SessionStart hook，每次開 session 時檢查上述 repo 有沒有未預期的變動、plugin 清單有沒有新增，有異常就提醒，不自動刪除</li>
+</ul>
 <h2 id="has-advanced">技術細節（#has-advanced）<a class="headerlink" href="#has-advanced" title="Permanent link">&para;</a></h2>
 <h3 id="grill-megrilling-frontier">grill-me／grilling 的 frontier 提問設計<a class="headerlink" href="#grill-megrilling-frontier" title="Permanent link">&para;</a></h3>
 <p>grilling 把待做的決定排成一棵決策樹（design tree），規則如下：</p>
@@ -5474,7 +5750,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume 8867dfd5-c7fb-40fb-808a-5b44e651017d</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume 1db645e7-1f9a-4e0b-9aff-136c51633d70</code></p>
 </div>
 
 

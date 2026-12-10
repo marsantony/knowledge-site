@@ -27,7 +27,7 @@
     
     
       
-        <title>Web 反爬蟲機制分層解析：從 User-Agent 到 TLS 指紋 - Mars 的知識庫</title>
+        <title>Web 反爬蟲機制分層解析：從 User-Agent、TLS 指紋到 JS 挑戰 - Mars 的知識庫</title>
       
     
     
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Web 反爬蟲機制分層解析：從 User-Agent 到 TLS 指紋
+              Web 反爬蟲機制分層解析：從 User-Agent、TLS 指紋到 JS 挑戰
             
           </span>
         </div>
@@ -1415,6 +1415,90 @@
     
   
     .NET Framework 專案的 C# LangVersion：升級影響、預設值與 Web Site Project 的例外
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-github-cross-repo-issues-without-projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    跨 repo 集中看 issue：不用 Projects 看板也不用 token
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-claude-agent-sdk-yanked-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    claude-agent-sdk 舊版被 yank 並從 PyPI 刪除：不能釘舊版，而且 SDK 用的是自己內附的 CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-cloud-runtime-eol-vs-decommission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime EOL ≠ 平台停用日：Google Cloud Run／Functions 的 deprecation 與 decommission
   
 
     
@@ -3501,7 +3585,7 @@
   <span class="md-ellipsis">
     
   
-    Web 反爬蟲機制分層解析：從 User-Agent 到 TLS 指紋
+    Web 反爬蟲機制分層解析：從 User-Agent、TLS 指紋到 JS 挑戰
   
 
     
@@ -3519,7 +3603,7 @@
   <span class="md-ellipsis">
     
   
-    Web 反爬蟲機制分層解析：從 User-Agent 到 TLS 指紋
+    Web 反爬蟲機制分層解析：從 User-Agent、TLS 指紋到 JS 挑戰
   
 
     
@@ -3603,6 +3687,50 @@
     <span class="md-ellipsis">
       
         內容萃取工具比較
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2026-10-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-10 實測：TLS 偽裝已經不夠
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        現在的分層策略
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        為什麼真瀏覽器不是預設
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        業界方向：表明身分，而不是偽裝
       
     </span>
   </a>
@@ -4030,6 +4158,118 @@
     
   
     評估第三方 AI Agent Skill 的安全檢查清單：hooks、自動更新、撞名與 prompt injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-secret-encrypted-diagnosis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不讀出 secret 也能判斷 Actions secret 裡放的是哪種 token：公鑰加密診斷法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-gh-auth-token-as-actions-secret-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    把 gh auth token 存成 Actions secret 的風險：權限、攻擊路徑、收尾與 PAT 到期日
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-pinning-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions 版本鎖定 2026：lockfile、釘 SHA 與 Dependabot 怎麼選
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-bundled-ca-store-emudhra-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自帶根憑證清單的工具不會跟著系統更新：從 eMudhra CA 外洩事件盤點
   
 
     
@@ -5186,6 +5426,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#2026-10-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-10 實測：TLS 偽裝已經不夠
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        現在的分層策略
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        為什麼真瀏覽器不是預設
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        業界方向：表明身分，而不是偽裝
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5213,6 +5497,20 @@
       
       
       
+        <a href="../../tags/#tag:api" class="md-tag">api</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../tags/#tag:cloudflare" class="md-tag">cloudflare</a>
+      
+    
+      
+      
+      
+      
         <a href="../../tags/#tag:python" class="md-tag">python</a>
       
     
@@ -5234,15 +5532,16 @@
 
 
 
-  <h1>Web 反爬蟲機制分層解析：從 User-Agent 到 TLS 指紋</h1>
+  <h1>Web 反爬蟲機制分層解析：從 User-Agent、TLS 指紋到 JS 挑戰</h1>
 
 <h2 id="_1">重點<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
 <li>現代反爬蟲不只看 User-Agent，分為 6 層：UA 檢查 → Header 完整性 → TLS 指紋（JA3/JA4）→ JS Challenge → CAPTCHA → IP 信譽</li>
-<li><strong>TLS 指紋是 Cloudflare 的主要偵測手段</strong>：Client Hello 中的 cipher suites、extensions、elliptic curves 順序會洩漏你的 HTTP client 身份，改 User-Agent 沒用</li>
-<li>curl_cffi 是目前最佳方案：把 curl 底層 SSL 換成 BoringSSL（Chrome 用的），TLS 指紋與真正的 Chrome 一模一樣，Python 一行 <code>requests.get(url, impersonate="chrome")</code> 搞定</li>
-<li>trafilatura（F1 0.958）是最佳的內容萃取工具，自動移除 hidden elements、boilerplate、navigation，輸出乾淨 markdown</li>
-<li>分層策略最有效：curl_cffi（毫秒級）→ cookie warming retry → headless browser（秒級），90% 的 403 在第一層就解決</li>
+<li>TLS 指紋會洩漏你的 HTTP client 身份（Client Hello 中的 cipher suites、extensions、elliptic curves 順序），改 User-Agent 沒用；curl_cffi 可以把 TLS 指紋偽裝成 Chrome</li>
+<li><strong>2026-10 實測：大網站已經升級到 JS 挑戰，TLS 偽裝大多失效</strong>。9 個網站中，curl_cffi 比一般抓取只多救回 1 個。npm、Medium、Stack Overflow 都回「Enable JavaScript and cookies」挑戰頁，只有真瀏覽器過得了</li>
+<li><strong>新的分層順序：官方 API → 一般抓取 → TLS 偽裝（需要完整原文時）→ 真瀏覽器或請使用者貼內容</strong>。會被擋的是給人看的網頁，給程式用的 API 通常是開放的</li>
+<li>業界方向從「偽裝成瀏覽器」轉向「表明身分」：Cloudflare 的 Web Bot Auth／signed agents 讓 agent 用密碼學簽章證明自己是誰，由網站決定放不放行</li>
+<li>trafilatura（F1 0.958）是好用的內容萃取工具，自動移除 hidden elements、boilerplate、navigation，輸出乾淨 markdown</li>
 </ul>
 <h2 id="_2">背景<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <h3 id="http">為什麼你的 HTTP 請求會被擋<a class="headerlink" href="#http" title="Permanent link">&para;</a></h3>
@@ -5290,6 +5589,9 @@
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p>本文 2026-03 的版本寫「TLS 指紋是 Cloudflare 的主要偵測手段」、「90% 的 403 在第一層（curl_cffi）就解決」。2026-10 實測已經不成立，見下方〈2026-10 實測〉。</p>
+</blockquote>
 <h3 id="_4">工具選型<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>curl_cffi</strong>：Python binding for curl-impersonate，底層用 BoringSSL，同時模擬 TLS 指紋 + HTTP/2 SETTINGS frame + header 順序。解決第 1-3 層。</li>
@@ -5328,6 +5630,116 @@
 </tr>
 </tbody>
 </table>
+<h3 id="2026-10-tls">2026-10 實測：TLS 偽裝已經不夠<a class="headerlink" href="#2026-10-tls" title="Permanent link">&para;</a></h3>
+<p>同一批網址，分別用 Claude Code 內建的 WebFetch 和自製的 curl_cffi 抓取工具各抓一次：</p>
+<table>
+<thead>
+<tr>
+<th>網站</th>
+<th style="text-align: center;">WebFetch</th>
+<th style="text-align: center;">curl_cffi（偽裝 Chrome）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>npmjs.com</td>
+<td style="text-align: center;">❌ 403</td>
+<td style="text-align: center;">❌ JS 挑戰頁</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td style="text-align: center;">❌ 403</td>
+<td style="text-align: center;">❌ JS 挑戰頁</td>
+</tr>
+<tr>
+<td>知乎</td>
+<td style="text-align: center;">❌ 403</td>
+<td style="text-align: center;">❌ 403</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td style="text-align: center;">❌ Claude Code 直接拒抓這個網域</td>
+<td style="text-align: center;">❌ 人機驗證</td>
+</tr>
+<tr>
+<td>Stack Overflow</td>
+<td style="text-align: center;">❌ Claude Code 直接拒抓這個網域</td>
+<td style="text-align: center;">❌ JS 挑戰頁</td>
+</tr>
+<tr>
+<td>iThome 鐵人賽</td>
+<td style="text-align: center;">❌ 403</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>OpenAI 文件</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>Threads</td>
+<td style="text-align: center;">✅ 但只有摘要，引文被截在 125 字</td>
+<td style="text-align: center;">✅ 完整原文</td>
+</tr>
+<tr>
+<td>dev.to／PTT／Cloudflare blog</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">（沒測）</td>
+</tr>
+</tbody>
+</table>
+<p>對照組：WebFetch 抓 Python 官方文件完全正常，所以失敗是網站在擋，不是工具壞掉。</p>
+<p>解讀：</p>
+<ol>
+<li><strong>JS 挑戰是新的主力</strong>：要求執行 JavaScript 的挑戰，只有真的瀏覽器過得了，curl_cffi 再怎麼升級也沒用。TLS 偽裝只剩下「只檢查 TLS 指紋」的網站有效（這次是 iThome）</li>
+<li><strong>WebFetch 給的是摘要，不是原文</strong>：內容會先經過一個小模型整理，逐字引用有長度上限。需要逐字內容（存檔、引用、研究整篇文章）時，能直接拿原文的抓取工具仍有價值</li>
+<li><strong>官方 API 最穩</strong>：上面兩邊都抓不到的 npm 和 Stack Overflow，改打 npm registry API 和 Stack Exchange API 都直接成功</li>
+</ol>
+<h3 id="_6">現在的分層策略<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">順序</th>
+<th>方法</th>
+<th>適合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>官方 API 或結構化來源</td>
+<td>npm、Stack Overflow、Reddit、GitHub 這類有 API 的網站</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>一般抓取（WebFetch）</td>
+<td>大部分正常網站</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>TLS 偽裝抓取</td>
+<td>需要完整原文，或只檢查 TLS 指紋的網站</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>真瀏覽器</td>
+<td>一定要執行 JavaScript 的網站，並接受下面的風險</td>
+</tr>
+<tr>
+<td style="text-align: center;">—</td>
+<td>請使用者貼內容</td>
+<td>臨時讀一篇文章時最省事也最安全</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_7">為什麼真瀏覽器不是預設<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>官方整合有環境限制</strong>：Claude Code 的 <code>claude --chrome</code> 會接上 Claude in Chrome 擴充功能，但目前是 beta，<a href="https://code.claude.com/docs/en/chrome">官方文件</a>寫明不支援 WSL</li>
+<li><strong>headless 瀏覽器也會被認出來</strong>：自動化瀏覽器有 <code>navigator.webdriver</code> 之類的特徵，挑戰頁專門抓這些。要躲就得加 stealth 外掛，又回到跟反爬蟲你來我往的局面</li>
+<li><strong>用自己登入中的瀏覽器風險最高</strong>：它過得了挑戰，是因為它真的就是你。網頁裡如果藏了 prompt injection，就可能指使 agent 用你的帳號做事；自動化操作也有被封號的風險</li>
+</ol>
+<h3 id="_8">業界方向：表明身分，而不是偽裝<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>Cloudflare 推出 <a href="https://developers.cloudflare.com/bots/concepts/bot/signed-agents/">Web Bot Auth 與 signed agents</a>：agent 用密碼學簽章證明自己是誰，網站再依身分決定放不放行。ChatGPT agent、Browserbase 等都已加入。偽裝路線剛好跟這個方向相反，往後只會越來越難。</p>
 
 
 
@@ -5346,7 +5758,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume 177698fe-5529-4a11-97b5-43e821a36057</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume 1db645e7-1f9a-4e0b-9aff-136c51633d70</code></p>
 </div>
 
 

@@ -729,6 +729,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#sandbox_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sandbox 副作用：啟動目錄冒出一堆佔位檔
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#auto-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1631,6 +1642,90 @@
     
   
     .NET Framework 專案的 C# LangVersion：升級影響、預設值與 Web Site Project 的例外
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-github-cross-repo-issues-without-projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    跨 repo 集中看 issue：不用 Projects 看板也不用 token
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-claude-agent-sdk-yanked-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    claude-agent-sdk 舊版被 yank 並從 PyPI 刪除：不能釘舊版，而且 SDK 用的是自己內附的 CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-cloud-runtime-eol-vs-decommission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runtime EOL ≠ 平台停用日：Google Cloud Run／Functions 的 deprecation 與 decommission
   
 
     
@@ -3708,7 +3803,7 @@
   <span class="md-ellipsis">
     
   
-    Web 反爬蟲機制分層解析：從 User-Agent 到 TLS 指紋
+    Web 反爬蟲機制分層解析：從 User-Agent、TLS 指紋到 JS 挑戰
   
 
     
@@ -4129,6 +4224,118 @@
     
   
     評估第三方 AI Agent Skill 的安全檢查清單：hooks、自動更新、撞名與 prompt injection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-secret-encrypted-diagnosis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    不讀出 secret 也能判斷 Actions secret 裡放的是哪種 token：公鑰加密診斷法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-gh-auth-token-as-actions-secret-risk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    把 gh auth token 存成 Actions secret 的風險：權限、攻擊路徑、收尾與 PAT 到期日
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-github-actions-pinning-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions 版本鎖定 2026：lockfile、釘 SHA 與 Dependabot 怎麼選
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-bundled-ca-store-emudhra-2026/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自帶根憑證清單的工具不會跟著系統更新：從 eMudhra CA 外洩事件盤點
   
 
     
@@ -5352,6 +5559,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#sandbox_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sandbox 副作用：啟動目錄冒出一堆佔位檔
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#auto-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5411,6 +5629,13 @@
       
       
       
+        <a href="../../tags/#tag:git" class="md-tag">git</a>
+      
+    
+      
+      
+      
+      
         <a href="../../tags/#tag:linux" class="md-tag">linux</a>
       
     
@@ -5435,6 +5660,8 @@
 <li><strong>預設模式持久化</strong>：在 <code>~/.claude/settings.json</code> 設定 <code>permissions.defaultMode: "acceptEdits"</code> 即可讓每次新對話預設為 Edit automatically（CLI + VSCode 都生效）</li>
 <li><code>auto</code> mode 需要 <strong>Team plan</strong> + <strong>Sonnet 4.6 或 Opus 4.6</strong> + <strong>組織 admin 啟用</strong>，個人方案目前無法使用</li>
 <li><code>bypassPermissions</code> 只適合隔離環境（Container、VM），在一般開發機上使用等於零防線</li>
+<li>PreToolUse hook 回 <code>permissionDecision: "allow"</code> 會跳過確認；hook 用 regex 只比對指令開頭時，<code>git commit &amp;&amp; git push</code> 會整串放行。只想提醒就只帶 <code>additionalContext</code></li>
+<li>Linux sandbox 會在 session 啟動目錄放 0 byte 唯讀檔、<code>/dev/null</code> 和空資料夾當佔位，結束後還會留著；從專案目錄啟動，commit 時逐一指定檔名</li>
 </ul>
 <h2 id="_2">背景<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>在 Claude Code 中頻繁被權限確認打斷工作流程是常見痛點，但不同的解決方案有截然不同的安全取捨。</p>
@@ -5606,7 +5833,7 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="s2">print(d.get(&#39;tool_input&#39;, {}).get(&#39;command&#39;, &#39;&#39;))</span>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="s2">&quot;</span><span class="k">)</span>
 </code></pre></div>
-<p><strong>三種輸出模式：</strong></p>
+<p><strong>常用輸出模式：</strong></p>
 <table>
 <thead>
 <tr>
@@ -5616,31 +5843,45 @@
 </thead>
 <tbody>
 <tr>
-<td>允許（無訊息）</td>
-<td><code>exit 0</code></td>
+<td>不表態（照一般權限流程）</td>
+<td><code>exit 0</code>、不輸出</td>
+</tr>
+<tr>
+<td>只加提醒 context</td>
+<td><code>exit 0</code> + stdout 輸出 JSON，只帶 <code>additionalContext</code></td>
+</tr>
+<tr>
+<td>強制詢問使用者</td>
+<td><code>exit 0</code> + JSON <code>permissionDecision: "ask"</code></td>
+</tr>
+<tr>
+<td>放行、跳過確認</td>
+<td><code>exit 0</code> + JSON <code>permissionDecision: "allow"</code>（⚠️ 見下）</td>
 </tr>
 <tr>
 <td>Block + 告知 Claude</td>
 <td><code>exit 2</code>，stderr 訊息會顯示給 Claude</td>
 </tr>
 <tr>
-<td>允許 + 加入提醒 context</td>
-<td><code>exit 0</code> + stdout 輸出 JSON <code>permissionDecision: "allow"</code> + <code>additionalContext</code></td>
-</tr>
-<tr>
 <td>Deny + 告知 Claude</td>
-<td><code>exit 0</code> + stdout 輸出 JSON <code>permissionDecision: "deny"</code> + <code>permissionDecisionReason</code></td>
+<td><code>exit 0</code> + JSON <code>permissionDecision: "deny"</code> + <code>permissionDecisionReason</code></td>
 </tr>
 </tbody>
 </table>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">&quot;hookSpecificOutput&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">&quot;hookEventName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;PreToolUse&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">&quot;permissionDecision&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;allow&quot;</span><span class="p">,</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">&quot;additionalContext&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;提醒訊息，Claude 會看到&quot;</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="p">}</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">}</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">&quot;additionalContext&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;提醒訊息，Claude 會看到&quot;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
 </code></pre></div>
+<p><strong>⚠️ <code>allow</code> 的陷阱</strong>：官方文件寫明 <code>allow</code> 會 skips the permission prompt。如果 hook 用 regex 只比對指令開頭（例如 <code>^\s*git\s+commit</code>），<code>git commit … &amp;&amp; git push</code> 也會比對成功，整串一起跳過確認。這篇以前的範例就是「提醒 + <code>allow</code>」的寫法，已改成只帶 <code>additionalContext</code>。</p>
+<p>兩個相關的官方規則：</p>
+<ul>
+<li>Claude Code 的權限規則會拆開 <code>&amp;&amp;</code>、<code>||</code>、<code>;</code>、<code>|</code> 等運算子，每個子指令都要被允許才免確認；hook 自己的 regex 沒有這層保護</li>
+<li>deny 和 ask 規則不論 hook 回傳什麼都會生效：hook 回 <code>allow</code>，符合 ask 規則的指令仍然會詢問。所以把 <code>Bash(git push *)</code> 放進 <code>permissions.ask</code>，可以當作最後一道防線</li>
+</ul>
+<p>詳見 <a href="../claude-code-skill-as-workflow-gate/">用 Skill 作為工作流程強制入口</a>。</p>
 <p>settings.json 設定格式：</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&quot;hooks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -5724,6 +5965,44 @@
 <li>對照失敗就<strong>請使用者在自己的終端機跑</strong>，或用 <code>dangerouslyDisableSandbox</code> 重跑。後者會經過權限審批，auto mode 下也可能被分類器擋下。</li>
 </ol>
 <p>實際案例見 <a href="../security-vscode-extension-supply-chain-self-check/">VS Code 擴充功能被植入木馬時怎麼自查</a>、<a href="../security-wsl2-kernel-cve-patch-workflow/">WSL2 kernel 漏洞暴露面判斷</a>。</p>
+<h3 id="sandbox_1">Sandbox 副作用：啟動目錄冒出一堆佔位檔<a class="headerlink" href="#sandbox_1" title="Permanent link">&para;</a></h3>
+<p>Linux sandbox 在執行指令時，會在「session 啟動目錄、目前目錄和兩者之間的資料夾」裡，把一些受保護的名稱先佔住：</p>
+<table>
+<thead>
+<tr>
+<th>形式</th>
+<th>實際看到的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 byte 唯讀檔</td>
+<td><code>.bashrc</code>、<code>.bash_profile</code>、<code>.profile</code>、<code>.zshrc</code>、<code>.gitconfig</code>、<code>.gitmodules</code>、<code>.ripgreprc</code>、<code>.idea</code>、<code>HEAD</code>、<code>config</code>、<code>hooks</code>、<code>objects</code>、<code>refs</code></td>
+</tr>
+<tr>
+<td><code>/dev/null</code> 字元裝置</td>
+<td><code>config.lock</code>、<code>.claude/launch.json</code> 等</td>
+</tr>
+<tr>
+<td>空資料夾</td>
+<td><code>branches</code>、<code>remotes</code>、<code>worktrees</code>、<code>info</code>、<code>NOTES_MERGE_WORKTREE</code></td>
+</tr>
+</tbody>
+</table>
+<p>從名單看得出用意：這些名稱如果被寫進內容，下次開 shell 或跑 git 時就可能執行任意程式。例如 <code>.bashrc</code>，或是 <code>HEAD</code>、<code>config</code>、<code>hooks</code> 這組會讓資料夾看起來像一個 git repo。先佔住，sandbox 裡的指令就無法建立它們。</p>
+<p><strong>實際影響</strong>（我的環境，從工作區根目錄啟動 session）：</p>
+<ul>
+<li><strong>session 結束後還留在磁碟上</strong>：在 sandbox 外的一般終端機 <code>ls -la</code>，看得到好幾個月前建立的 0 byte 檔和空資料夾，根目錄越來越亂</li>
+<li><strong><code>git add -A</code> 會失敗</strong>（<code>can only add regular files</code>），或把佔位檔加進 commit</li>
+<li>在 sandbox 內看目錄時，看到的佔位檔可能是你自己這個指令剛放上去的。要判斷磁碟上的真實狀態，到一般終端機看</li>
+</ul>
+<p><strong>做法：</strong></p>
+<ol>
+<li><strong>從專案目錄啟動 Claude Code</strong>，不要從放很多專案的上層工作區啟動，佔位檔就只會落在專案裡</li>
+<li><strong>commit 時逐一指定檔名</strong>，不要 <code>git add -A</code>；不小心加進暫存區就 <code>git reset -- &lt;檔名&gt;</code></li>
+<li>session 還在跑時，不要刪除、搬移、<code>git clean</code>、<code>git stash -u</code> 這些佔位檔</li>
+<li>要清理就在沒有 Claude Code session 執行時，從一般終端機刪除。<strong>先看檔案大小，有內容的就不是佔位檔</strong>，是你自己的檔案</li>
+</ol>
 <h3 id="auto-mode">Auto Mode 的安全機制（深入）<a class="headerlink" href="#auto-mode" title="Permanent link">&para;</a></h3>
 <p>Auto mode 不是盲跑，而是「預設放行 + 動態風險攔截」，核心是背景分類器 + 兩層防護：</p>
 <p><strong>分類器本身</strong>
@@ -5853,7 +6132,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume 76522200-e4f9-4f0b-85d0-72998941536b</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume 1db645e7-1f9a-4e0b-9aff-136c51633d70</code></p>
 </div>
 
 

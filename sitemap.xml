@@ -141,7 +141,15 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://marsantony.github.io/knowledge-site/articles/dev-tools-claude-agent-sdk-yanked-versions/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://marsantony.github.io/knowledge-site/articles/dev-tools-cli-tools-for-ai-agents/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://marsantony.github.io/knowledge-site/articles/dev-tools-cloud-runtime-eol-vs-decommission/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -162,6 +170,10 @@
     </url>
     <url>
          <loc>https://marsantony.github.io/knowledge-site/articles/dev-tools-github-branch-protection-free-plan/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://marsantony.github.io/knowledge-site/articles/dev-tools-github-cross-repo-issues-without-projects/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -429,6 +441,10 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://marsantony.github.io/knowledge-site/articles/security-bundled-ca-store-emudhra-2026/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://marsantony.github.io/knowledge-site/articles/security-bypassing-memory-protections-rop-ret2libc/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -450,6 +466,18 @@
     </url>
     <url>
          <loc>https://marsantony.github.io/knowledge-site/articles/security-gcp-llmjacking-self-audit/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://marsantony.github.io/knowledge-site/articles/security-gh-auth-token-as-actions-secret-risk/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://marsantony.github.io/knowledge-site/articles/security-github-actions-pinning-2026/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://marsantony.github.io/knowledge-site/articles/security-github-actions-secret-encrypted-diagnosis/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
