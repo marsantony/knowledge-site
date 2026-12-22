@@ -1221,6 +1221,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三種症狀：不報錯，只是慢到跑不完
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3382,6 +3393,34 @@
     
   
     Windows 筆電非預期斷電鑑識：從事件記錄排除嫌疑，以及 RDP + Modern Standby 的誤判陷阱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debugging-wsl2-vmmem-high-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VmmemWSL 吃很多記憶體怎麼查：找出兇手、分清快取、還給 Windows
   
 
     
@@ -5742,6 +5781,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第三種症狀：不報錯，只是慢到跑不完
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5794,6 +5844,7 @@
 <li><strong>CTC 架構（如 SenseVoice）天生較少幻覺</strong>：非自回歸模型無法在靜音時「憑空生成」文字</li>
 <li><strong>ASR + LLM 兩階段是現代語音工具的標準架構</strong>（Typeless、Wispr Flow 等），LLM 負責去填充詞、修正 code-switching、加標點</li>
 <li><strong>SenseVoice 輸出的英文段落沒有空格</strong>（例如 <code>It'smuchmorecomplicated</code>），中英混合的音檔潤稿時要補空格</li>
+<li><strong>長音檔先加 <code>--no-align</code></strong>：forced alignment 一次處理整段音訊，十幾分鐘的音檔就可能 OOM、無聲結束，或是不報錯但慢到跑不完</li>
 </ul>
 <h2 id="_2">背景<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>為 Chrome Extension 即時字幕功能評估各 STT 服務，同時研究如何提升 faster-whisper 轉錄品質。發現問題不只在引擎選擇，更在於後處理流程。</p>
@@ -6147,6 +6198,48 @@
 <h3 id="19">不只超長音檔：19 分鐘也可能無聲失敗<a class="headerlink" href="#19" title="Permanent link">&para;</a></h3>
 <p>一支 19 分鐘的 YouTube 影片用預設的 <code>--align</code> 跑，程式在 alignment 階段就結束了：沒有 traceback、沒有 OOM 訊息，也沒有產出 TXT 或 SRT。改用 <code>--no-align</code> 後 18 秒就完成。這次因為沒留下錯誤訊息，<strong>沒有確認是不是 OOM</strong>，但結論一樣：音檔長度超過十幾分鐘，就先考慮 <code>--no-align</code>。</p>
 <p>還有一個讓失敗被藏起來的坑：指令後面接了 <code>| grep -v ... | tail</code> 過濾進度條，整條 pipeline 的 exit code 是最後一個 <code>tail</code> 的，所以轉錄失敗也會顯示 exit 0。判斷成功與否要看<strong>輸出檔有沒有產生</strong>，或是改成把 log 寫進檔案（<code>&gt; run.log 2&gt;&amp;1; echo "exit=$?"</code>）再過濾。</p>
+<h3 id="_8">第三種症狀：不報錯，只是慢到跑不完<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>同一套流程也可能既不 OOM 也不結束，就一直跑下去。在 12 GB VRAM 的筆電顯示卡上實測：</p>
+<table>
+<thead>
+<tr>
+<th>音檔長度</th>
+<th>設定</th>
+<th>花費時間</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.9 分鐘</td>
+<td><code>--align</code>（預設）</td>
+<td>約 3 分鐘</td>
+</tr>
+<tr>
+<td>19.3 分鐘</td>
+<td><code>--align</code>（預設）</td>
+<td>36 分鐘還沒結束，手動中止</td>
+</tr>
+<tr>
+<td>19.3 分鐘</td>
+<td><code>--no-align</code></td>
+<td>50 秒（轉錄本身 23 秒）</td>
+</tr>
+</tbody>
+</table>
+<p>音檔只長了 2.4 倍，時間卻多了 12 倍以上。</p>
+<p><strong>怎麼判斷</strong>：變慢時先看 <code>nvidia-smi</code>。當時的狀態是：</p>
+<ul>
+<li>VRAM 11.7 / 12.2 GB，幾乎全滿</li>
+<li>GPU 使用率 100%，功耗卻只有 46 W（上限 110 W）。使用率滿載但功耗很低，代表 GPU 可能大多在等資料，沒有真的在全力運算</li>
+<li>中止之後 VRAM 掉回約 0.8 GB，確認是這支程式佔用的</li>
+</ul>
+<p><strong>可能的原因</strong>（沒有用 profiler 確認）：</p>
+<ol>
+<li><strong>計算量超線性成長</strong>：整段音訊一次進 wav2vec2，self-attention 的計算量跟長度平方成正比；CTC 對齊則是「音訊幀數 × 字數」，兩者都會隨音檔變長。2.4 倍長度大約是 6 倍計算量，還不足以解釋全部的差距</li>
+<li><strong>VRAM 溢出到系統記憶體</strong>：Windows 的 NVIDIA 驅動從 536.40 起，VRAM 不夠時會改用系統記憶體，程式不會收到 OOM 錯誤，但速度會大幅下降。NVIDIA 控制面板的「CUDA - Sysmem Fallback Policy」可以改成 <code>Prefer No Sysmem Fallback</code>，讓它直接報錯。這是 Windows 驅動的行為，WSL2 上是否完全相同，沒有找到官方說明</li>
+</ol>
+<p><strong>根本解法</strong>：不要整檔一次對齊，改成每個 VAD 段落各自對齊。每段只有幾秒到幾十秒，總時間會回到跟長度成正比，VRAM 用量也不會隨音檔變長（這個改法還沒實作）。</p>
+<p>參考：<a href="https://discuss.pytorch.org/t/documented-fix-slow-execution-pytorch-using-gpu-shared-memory/218909">PyTorch 論壇：Slow execution, Pytorch using GPU shared memory</a>、<a href="https://docs.cognex.com/deep-learning_400/web/EN/deep-learning/Content/Topics/optimization/gpu-disable-shared.htm">Cognex：Disable Shared GPU Memory</a></p>
 
 
 
@@ -6165,7 +6258,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume 9f28d6f5-cd43-462a-abdc-fa098a904361</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume aa761889-c2e1-4b1b-b82c-1dade06ad6bc</code></p>
 </div>
 
 
