@@ -1512,6 +1512,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dev-tools-vscode-python-env-file-notification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code 一直跳「environment file is configured」通知：意思與該按哪個
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3107,7 +3135,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        避開方式
+        實測：斷線後各訊號的值
       
     </span>
   </a>
@@ -3116,6 +3144,17 @@
       
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        避開方式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         背景
@@ -5266,6 +5305,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-measure-ceiling-before-optimizing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    「快 100 倍、程式碼刪一半」做得到嗎？動手前先用 log 和量測算出上限
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5347,7 +5414,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        避開方式
+        實測：斷線後各訊號的值
       
     </span>
   </a>
@@ -5356,6 +5423,17 @@
       
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        避開方式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         背景
@@ -5415,25 +5493,81 @@
 <ul>
 <li><strong><code>EventSubWebsocket.start()</code> 是同步函式</strong>：它開一條背景 thread 跑自己的 event loop，然後在呼叫端用 <code>while not self._startup_complete: sleep(0.01)</code> 空轉，等到收到 welcome 訊息才返回。在 discord.py 之類 asyncio 程式的 coroutine 裡直接呼叫，等待期間整個 event loop 都停住（Discord 的 heartbeat 也送不出去）。</li>
 <li><strong>啟動失敗時會永遠卡住</strong>：連線重試間隔 <code>reconnect_delay_steps</code> 預設 <code>[0, 1, 2, 4, 8, 16, 32, 64, 128]</code> 秒，全部失敗後背景 thread 拋出 <code>TwitchBackendException</code> 結束，但 <code>_startup_complete</code> 永遠不會變成 True → <code>start()</code> 永遠不返回，程式整個凍住。</li>
-<li><strong>連線中途死掉時，<code>_running</code>、<code>_startup_complete</code> 不會被重設</strong>：接收迴圈 <code>_task_receive</code> 遇到 <code>WSMsgType.ERROR</code>，或斷線後重連失敗（<code>TwitchBackendException</code>），都只是 <code>break</code> 跳出迴圈。拿這兩個旗標做健康檢查，看到的永遠是「活著」。</li>
+<li><strong>連線中途死掉時，<code>_running</code>、<code>_startup_complete</code> 不會被重設</strong>：不管是接收迴圈還是重連處理先停掉，都沒有人去改它們。拿這兩個旗標做健康檢查，看到的永遠是「活著」（實測見下方表格）。</li>
 <li>比較可靠的存活訊號（都是私有屬性，升版要重新確認）：</li>
 <li><code>_connection.closed</code>：底層 aiohttp WebSocket 是否已經關閉</li>
-<li><code>_tasks</code>：<code>[接收迴圈, keepalive 重連處理]</code> 兩個 task，任一個 <code>.done()</code> 就代表那條路已經停了</li>
+<li><code>_tasks</code>：<code>[接收迴圈, keepalive 重連處理]</code> 兩個 task，任一個 <code>.done()</code> 就代表那條路已經停了。<strong>兩個都要看</strong>，死的是哪一個取決於怎麼斷線</li>
 <li><code>_reconnect_timeout</code>：每次收到 welcome／keepalive／notification 會往後推（keepalive 逾時秒數 × 2）。過期很久沒被推回來，或長時間停在 <code>None</code>（每次重連開始會先清成 <code>None</code>，重連失敗就一直停在那），都代表連線斷了</li>
-<li><strong><code>UserAuthenticationStorageHelper.bind()</code> 用 bare <code>except:</code></strong>：讀既有 token 檔時，不管是檔案壞掉、refresh 失敗還是網路錯誤，都會落到 <code>auth_generator</code>；預設的 generator 是 <code>UserAuthenticator</code>，會走互動式 OAuth（開瀏覽器、等人授權）。無人值守的 bot 會卡在等一個不會出現的登入。</li>
+<li>
+<p><strong><code>UserAuthenticationStorageHelper.bind()</code> 用 bare <code>except:</code></strong>：讀既有 token 檔時，不管是檔案壞掉、refresh 失敗還是網路錯誤，都會落到 <code>auth_generator</code>；預設的 generator 是 <code>UserAuthenticator</code>，會走互動式 OAuth（開瀏覽器、等人授權）。無人值守的 bot 會卡在等一個不會出現的登入。</p>
+</li>
+<li>
+<p><strong>log 出現 <code>retry in 128 seconds</code>，就等於這條連線已經放棄</strong>：那是最後一次等待，等完不會再連一次，直接拋例外。grep 這一行就能找出過去每一次靜默死亡。</p>
+</li>
 </ul>
-<h2 id="_2">避開方式<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>以下是從原始碼推導出的方向，還沒在正式環境驗證過：</p>
+<h2 id="_2">實測：斷線後各訊號的值<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>用本機 aiohttp 假伺服器送出 welcome，再用兩種方式斷線並讓伺服器消失，等 twitchAPI 重試用完（twitchAPI 4.5.0、aiohttp 3.13.3）：</p>
+<table>
+<thead>
+<tr>
+<th>訊號</th>
+<th>伺服器正常關閉</th>
+<th>連線突然中斷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_running</code> / <code>_startup_complete</code></td>
+<td><code>True</code> / <code>True</code></td>
+<td><code>True</code> / <code>True</code></td>
+</tr>
+<tr>
+<td><code>_connection.closed</code></td>
+<td><code>True</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>_reconnect_timeout</code></td>
+<td><code>None</code></td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td>接收迴圈 <code>_tasks[0].done()</code></td>
+<td><strong><code>False</code></strong>（在 <code>closed</code> 判斷裡空轉）</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td>重連處理 <code>_tasks[1].done()</code></td>
+<td><code>True</code>（帶著 <code>TwitchBackendException</code>）</td>
+<td><strong><code>False</code></strong></td>
+</tr>
+<tr>
+<td>有沒有 ERROR log</td>
+<td><strong>沒有</strong></td>
+<td>有（<code>Connection to EventSub websocket lost...</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>正常關閉那條路比較麻煩：重連處理沒有接住例外，而 asyncio 的 task 例外在沒人取用時不會馬上顯示，所以 log 停在最後一行 retry，之後什麼都沒有。</p>
+<h2 id="_3">避開方式<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>以下做法已經實作，並用真的 twitchAPI 對假伺服器測試過；還沒遇到真實斷線來驗證自動重建：</p>
 <ul>
 <li>不要在 coroutine 裡直接呼叫 <code>start()</code>。可以 <code>await asyncio.wait_for(asyncio.to_thread(eventsub.start), timeout=...)</code>，讓空轉發生在別的 thread；但逾時後那條 thread 仍會繼續空轉，要搭配丟棄整個 instance 重建。</li>
-<li>健康檢查改看上面列的存活訊號，不要只看 <code>_running</code>／<code>_startup_complete</code>。</li>
+<li>健康檢查分三種狀態，不要只分死活：</li>
+<li>任一個 task 已 <code>done()</code> → 確定死了，馬上重建</li>
+<li>task 都還在，但 <code>_connection.closed</code> 或 <code>_reconnect_timeout</code> 過期／是 <code>None</code> → 可能正在重連，先等一輪</li>
+<li>其他 → 正常</li>
+<li>中間那個「先等一輪」不能省。函式庫自己重試時 <code>closed</code> 也是 <code>True</code>，光是等待就可能長達 255 秒，太早重建會打斷本來會成功的重連。</li>
+<li>重建時不要呼叫 <code>EventSubWebsocket.stop()</code>：它用 <code>f.result()</code> 同步等 socket thread 回應，會卡住呼叫端的 event loop；那條 thread 如果已經結束，就會永遠卡住。</li>
+<li>連續幾輪都沒恢復，要主動通知人。自動重連也會失敗，不能只寫 log。</li>
 <li>健康檢查觸發的重連和其他路徑觸發的重連要共用一把 <code>asyncio.Lock</code>，避免同時建出兩個連線。</li>
 <li>給 <code>UserAuthenticationStorageHelper</code> 傳自訂的 <code>auth_generator_func</code>：拿不到有效 token 時直接拋錯並通知，不要落入互動式授權。</li>
 <li><code>EventSubWebsocket(..., callback_loop=bot.loop)</code> 讓事件 callback 在主程式的 loop 執行——twitchAPI 的 socket 跑在自己的 loop，不指定的話 callback 也會在那條 loop 上跑。</li>
 </ul>
-<h2 id="_3">背景<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">背景<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>一個 Discord bot 用 EventSub WebSocket 接收開台事件並發通知。之前遇過一次網路（DNS）中斷，連線死掉後通知就靜默停了，沒有任何錯誤浮上來。後來加了定期健康檢查：看 <code>_running and _startup_complete</code>，不成立就重連。</p>
 <p>審查這段時發現健康檢查根本抓不到那種斷線——兩個旗標只在啟動和 <code>stop()</code> 時改，連線怎麼死都不會動。順著原始碼往下讀，又發現 <code>start()</code> 是同步空轉，連重連本身都可能把 bot 凍住。教訓是：拿第三方函式庫的私有旗標做健康檢查前，要先讀它在「失敗路徑」上會不會被更新；成功路徑會設的旗標，失敗路徑不一定會清。</p>
+<p>兩個月後回頭分析約 8 個月的 log，才知道影響多大：重試用完 20 次，自行恢復 0 次，bot 在線卻收不到事件的時間至少 336 小時，約佔執行時間的 12%。20 次都沒有留下「放棄連線」的 ERROR，也就是全部由 keepalive 逾時觸發重連，走重連處理那條安靜的路。Discord 端的連線同時一直正常，所以從外面看 bot 完全沒事。</p>
 
 
 
@@ -5452,7 +5586,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume 0201282d-9344-4f34-aa61-f3f6a48c3c0d</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume d5c7572e-adcc-42b1-9bdc-29dc2402366c</code></p>
 </div>
 
 
