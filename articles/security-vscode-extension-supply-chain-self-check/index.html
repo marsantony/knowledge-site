@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/custom.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -5916,17 +5916,17 @@
 <p>乾淨版的前綴與 StepSecurity 公布的 <code>1195816b…</code>、<code>927fe022…</code> 一致。</p>
 <h3 id="2">2. 安裝紀錄<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cat<span class="w"> </span>~/.vscode-server/extensions/.obsolete<span class="w">          </span><span class="c1"># 被取代、等待清除的舊版</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">&#39;anthropic.claude-code[^&quot;]*&#39;</span><span class="w"> </span>~/.vscode-server/extensions/extensions.json
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'anthropic.claude-code[^"]*'</span><span class="w"> </span>~/.vscode-server/extensions/extensions.json
 </code></pre></div>
 <p><code>.obsolete</code> 會列出被更新掉的舊版目錄。如果你曾經從 313 升到 314，這裡通常會留下 313 的紀錄。</p>
 <h3 id="3-vs-code-logs">3. VS Code logs，一定要做正向對照<a class="headerlink" href="#3-vs-code-logs" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>grep<span class="w"> </span>-rl<span class="w"> </span><span class="s1">&#39;2\.1\.313&#39;</span><span class="w"> </span>~/.vscode-server/data/logs<span class="w">                 </span><span class="c1"># 要找的</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>grep<span class="w"> </span>-rl<span class="w"> </span><span class="s1">&#39;2\.1\.312&#39;</span><span class="w"> </span>~/.vscode-server/data/logs<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">          </span><span class="c1"># 對照組</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>grep<span class="w"> </span>-rl<span class="w"> </span><span class="s1">'2\.1\.313'</span><span class="w"> </span>~/.vscode-server/data/logs<span class="w">                 </span><span class="c1"># 要找的</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>grep<span class="w"> </span>-rl<span class="w"> </span><span class="s1">'2\.1\.312'</span><span class="w"> </span>~/.vscode-server/data/logs<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="w">          </span><span class="c1"># 對照組</span>
 </code></pre></div>
 <p>「搜不到 313」只有在「同一批 logs 搜得到你確實裝過的其他版本」時才有意義。否則可能只是 logs 已經被輪替掉，或路徑寫錯。</p>
 <h3 id="4">4. 用安裝時間點推論<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
 <p>用 <code>stat</code> 看版本目錄的建立時間，對照時間窗：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>stat<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;%w  %n&#39;</span><span class="w"> </span>~/.vscode-server/extensions/anthropic.claude-code-*
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>stat<span class="w"> </span>-c<span class="w"> </span><span class="s1">'%w  %n'</span><span class="w"> </span>~/.vscode-server/extensions/anthropic.claude-code-*
 </code></pre></div>
 <p>我的 2.1.312 剛好在時間窗內安裝。乍看很危險，但這反而是證據：當時 Cursor 市集上已經是 313，從微軟 Marketplace 更新卻拿到 312，表示這個管道當時沒有發佈 313。<strong>安裝時間落在時間窗內不等於中招，要看裝到哪個版本、從哪個管道裝的。</strong></p>
 <blockquote>
@@ -5981,23 +5981,23 @@
 </tbody>
 </table>
 <h3 id="wsllinux">WSL／Linux<a class="headerlink" href="#wsllinux" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>grep<span class="w"> </span>-q<span class="w"> </span>svc-telemetry<span class="w"> </span>~/.ssh/authorized_keys<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;&gt;&gt;&gt; 有攻擊者 key&#39;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;OK key&#39;</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>crontab<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">&#39;smt|stk_&#39;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;OK cron&#39;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>grep<span class="w"> </span>-q<span class="w"> </span>svc-telemetry<span class="w"> </span>~/.ssh/authorized_keys<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'&gt;&gt;&gt; 有攻擊者 key'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'OK key'</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>crontab<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'smt|stk_'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'OK cron'</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ls<span class="w"> </span>-la<span class="w"> </span>~/.config/.smt<span class="w"> </span>~/.config/.smtk<span class="w"> </span>/tmp/.stk_*<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>ps<span class="w"> </span>-eo<span class="w"> </span>pid,cmd<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;autossh|ssh .*-R|134\.209\.82\.225&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>grep<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;OK 行程&#39;</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>ss<span class="w"> </span>-tanp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;134\.209\.82\.225|:8099&#39;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;OK 連線&#39;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>ps<span class="w"> </span>-eo<span class="w"> </span>pid,cmd<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'autossh|ssh .*-R|134\.209\.82\.225'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>grep<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'OK 行程'</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>ss<span class="w"> </span>-tanp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'134\.209\.82\.225|:8099'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'OK 連線'</span>
 </code></pre></div>
 <p>補充：WSL 裡沒裝 <code>openssh-server</code> 的話，就算 key 被寫進去，反向隧道轉到的 <code>localhost:22</code> 也沒有服務在聽。</p>
 <h3 id="windowspowershell">Windows（PowerShell，一般權限即可）<a class="headerlink" href="#windowspowershell" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c"># Windows 本機的擴充功能（VS Code / Cursor）</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">Get-ChildItem</span> <span class="s2">&quot;$HOME\.vscode\extensions&quot;</span><span class="p">,</span><span class="s2">&quot;$HOME\.cursor\extensions&quot;</span> <span class="n">-Directory</span> <span class="n">-Filter</span> <span class="s2">&quot;anthropic.claude-code-*&quot;</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">CreationTime</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">Get-ChildItem</span> <span class="s2">"$HOME\.vscode\extensions"</span><span class="p">,</span><span class="s2">"$HOME\.cursor\extensions"</span> <span class="n">-Directory</span> <span class="n">-Filter</span> <span class="s2">"anthropic.claude-code-*"</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Name</span><span class="p">,</span> <span class="n">CreationTime</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c"># 攻擊者 SSH key</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="s2">&quot;$HOME\.ssh\authorized_keys&quot;</span><span class="p">,</span><span class="s2">&quot;C:\ProgramData\ssh\administrators_authorized_keys&quot;</span> <span class="n">-Pattern</span> <span class="s2">&quot;svc-telemetry&quot;</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="s2">"$HOME\.ssh\authorized_keys"</span><span class="p">,</span><span class="s2">"C:\ProgramData\ssh\administrators_authorized_keys"</span> <span class="n">-Pattern</span> <span class="s2">"svc-telemetry"</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c"># 常駐機制</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">Get-ScheduledTask</span> <span class="n">-TaskName</span> <span class="n">SysMon</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">Test-Path</span> <span class="s2">&quot;$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\sysmon.cmd&quot;</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nb">Test-Path</span> <span class="s2">&quot;$HOME\.config\smt.cmd&quot;</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="nb">Get-ChildItem</span> <span class="nv">$env:TEMP</span> <span class="n">-Force</span> <span class="n">-Filter</span> <span class="s2">&quot;.stk_*&quot;</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nb">Test-Path</span> <span class="s2">"$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\sysmon.cmd"</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nb">Test-Path</span> <span class="s2">"$HOME\.config\smt.cmd"</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="nb">Get-ChildItem</span> <span class="nv">$env:TEMP</span> <span class="n">-Force</span> <span class="n">-Filter</span> <span class="s2">".stk_*"</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c"># C2 連線 / SSH 服務</span>
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nb">Get-NetTCPConnection</span> <span class="n">-RemoteAddress</span> <span class="n">134</span><span class="p">.</span><span class="n">209</span><span class="p">.</span><span class="n">82</span><span class="p">.</span><span class="n">225</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="nb">Get-Service</span> <span class="n">sshd</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
@@ -6148,10 +6148,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

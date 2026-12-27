@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/custom.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -5543,7 +5543,7 @@
 <h2 id="_2">背景<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <h3 id="1-httponly-cookie-flag-not-setjs">1. HttpOnly Cookie Flag Not Set（JS 端）<a class="headerlink" href="#1-httponly-cookie-flag-not-setjs" title="Permanent link">&para;</a></h3>
 <p>HttpOnly 的意思就是「不讓 JavaScript 存取」，用 JS 寫 cookie 本身就違反了這個條件，所以這個要求在前端不可能成立：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">document</span><span class="p">.</span><span class="nx">cookie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;k=v; path=/; HttpOnly&quot;</span><span class="p">;</span><span class="w">  </span><span class="c1">// 瀏覽器直接忽略，cookie 不會被寫入</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">document</span><span class="p">.</span><span class="nx">cookie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"k=v; path=/; HttpOnly"</span><span class="p">;</span><span class="w">  </span><span class="c1">// 瀏覽器直接忽略，cookie 不會被寫入</span>
 </code></pre></div>
 <p>jquery.cookie 的 <code>$.cookie</code> 也沒有 <code>httpOnly</code> 選項。用字串拼接之類的方式藏過掃描也沒有意義，因為這個風險確實存在：JS 寫的 cookie，XSS 注入的程式也讀得到。</p>
 <table>
@@ -5571,8 +5571,8 @@
 <p>改用 Web Storage 要注意：它不會自動送到伺服器、沒有過期時間、範圍是整個 origin，而且可能會改報 Web Storage 相關的告警。</p>
 <p>同一個 cookie 的 <strong>Secure</strong> 告警則是 JS 可以處理的：<code>$.cookie('k', v, { path: '/', secure: true })</code>。需要 <code>SameSite</code> 的話可以換成 js-cookie。</p>
 <h3 id="2-value-shadowing">2. Value Shadowing<a class="headerlink" href="#2-value-shadowing" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">string</span><span class="w"> </span><span class="n">aData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="p">[</span><span class="s">&quot;AData&quot;</span><span class="p">];</span><span class="w">        </span><span class="c1">// 會被報：QueryString 排在 Form 前面</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kt">string</span><span class="w"> </span><span class="n">aData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="p">.</span><span class="n">Form</span><span class="p">[</span><span class="s">&quot;AData&quot;</span><span class="p">];</span><span class="w">   </span><span class="c1">// 明確指定只從 Form 讀取</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">string</span><span class="w"> </span><span class="n">aData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="p">[</span><span class="s">"AData"</span><span class="p">];</span><span class="w">        </span><span class="c1">// 會被報：QueryString 排在 Form 前面</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kt">string</span><span class="w"> </span><span class="n">aData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Request</span><span class="p">.</span><span class="n">Form</span><span class="p">[</span><span class="s">"AData"</span><span class="p">];</span><span class="w">   </span><span class="c1">// 明確指定只從 Form 讀取</span>
 </code></pre></div>
 <p><code>Request.Params[...]</code> 也有同樣的問題。改之前要確認：</p>
 <ul>
@@ -5592,14 +5592,14 @@
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="n">Server</span><span class="p">.</span><span class="n">ClearError</span><span class="p">();</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">        </span><span class="n">Response</span><span class="p">.</span><span class="n">Clear</span><span class="p">();</span>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="n">Response</span><span class="p">.</span><span class="n">StatusCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">        </span><span class="n">Response</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">&quot;輸入內容包含不允許的字元，請修正後再送出。&quot;</span><span class="p">);</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">        </span><span class="n">Response</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="s">"輸入內容包含不允許的字元，請修正後再送出。"</span><span class="p">);</span>
 <a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="p">}</span>
 </code></pre></div>
 <p>即使前面有 WAF 或反向代理會把 500 換成錯誤頁，仍建議在程式裡處理：500 會被監控算成伺服器錯誤；直接連到伺服器時沒有外層保護；回 400 也能讓使用者知道是輸入的問題。</p>
 <h3 id="4-customerrors-modeoff">4. customErrors mode="Off"<a class="headerlink" href="#4-customerrors-modeoff" title="Permanent link">&para;</a></h3>
 <p>Off 會讓任何人看到 exception 訊息、stack trace、原始碼片段（debug 編譯時）、.NET 和 ASP.NET 的版本號。</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;customErrors</span><span class="w"> </span><span class="na">mode=</span><span class="s">&quot;RemoteOnly&quot;</span><span class="w"> </span><span class="na">defaultRedirect=</span><span class="s">&quot;~/Error.aspx&quot;</span><span class="w"> </span><span class="na">redirectMode=</span><span class="s">&quot;ResponseRewrite&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">&lt;customErrors</span><span class="w"> </span><span class="na">mode=</span><span class="s">"RemoteOnly"</span><span class="w"> </span><span class="na">defaultRedirect=</span><span class="s">"~/Error.aspx"</span><span class="w"> </span><span class="na">redirectMode=</span><span class="s">"ResponseRewrite"</span><span class="w"> </span><span class="nt">/&gt;</span>
 </code></pre></div>
 <ul>
 <li><code>RemoteOnly</code>：在伺服器本機上瀏覽時仍顯示詳細錯誤，遠端只看到友善的錯誤頁</li>
@@ -5645,12 +5645,12 @@
 </table>
 <p>請求如果在 HTTP.sys 層就被擋下（例如格式錯誤回 400），不會經過 URL Rewrite，<code>Server</code> 會顯示 <code>Microsoft-HTTPAPI/2.0</code>，要另外改登錄檔的 <code>DisableServerHeader</code>。</p>
 <h3 id="6-use-of-hardcoded-password">6. Use Of Hardcoded Password（變數名稱誤判）<a class="headerlink" href="#6-use-of-hardcoded-password" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">var</span><span class="w"> </span><span class="nx">browserPass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">&quot;browserPass&quot;</span><span class="p">);</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nx">browserPass</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;blue&quot;</span><span class="p">;</span><span class="w">   </span><span class="c1">// browserPass 被當成密碼變數，&quot;blue&quot; 被當成密碼值</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">var</span><span class="w"> </span><span class="nx">browserPass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"browserPass"</span><span class="p">);</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nx">browserPass</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"blue"</span><span class="p">;</span><span class="w">   </span><span class="c1">// browserPass 被當成密碼變數，"blue" 被當成密碼值</span>
 </code></pre></div>
 <p>變數名稱不需要跟 element id 相同，只改變數名稱，名稱裡避開 <code>pass</code>（<code>passed</code>、<code>bypass</code> 也算）、<code>pwd</code>、<code>psw</code>、<code>password</code>、<code>secret</code>、<code>credential</code>：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">var</span><span class="w"> </span><span class="nx">bpEl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">&quot;browserPass&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// #browserPass</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nx">bpEl</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;blue&quot;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">var</span><span class="w"> </span><span class="nx">bpEl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"browserPass"</span><span class="p">);</span><span class="w"> </span><span class="c1">// #browserPass</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nx">bpEl</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"blue"</span><span class="p">;</span>
 </code></pre></div>
 <ul>
 <li><code>getElementById</code> 的字串參數一般不會被報，但不同版本的規則可能有差異，改完要重新掃描</li>
@@ -5739,10 +5739,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

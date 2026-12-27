@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/custom.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -5795,15 +5795,15 @@
 <h2 id="_8">自查方法<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <h3 id="wsllinux">WSL／Linux 端<a class="headerlink" href="#wsllinux" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 已知的惡意特徵（LeaderboardCoup + TrojanPony）</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">TOK</span><span class="o">=</span><span class="s1">&#39;relay-sync-oxc|X-Oxc-Client|PRESET_GRAMMAR|check-tsconfig\.mjs|agent-context-probe|dxgibudget|icmhost|matrix-cache\.bin|vibecodecalc|\.surge\.sh&#39;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nv">TOK</span><span class="o">=</span><span class="s1">'relay-sync-oxc|X-Oxc-Client|PRESET_GRAMMAR|check-tsconfig\.mjs|agent-context-probe|dxgibudget|icmhost|matrix-cache\.bin|vibecodecalc|\.surge\.sh'</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># 正向對照：先確認這個 pattern 真的抓得到東西</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;node scripts/check-tsconfig.mjs&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TOK</span><span class="s2">&quot;</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'node scripts/check-tsconfig.mjs'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"</span><span class="nv">$TOK</span><span class="s2">"</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>grep<span class="w"> </span>-rIlE<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$TOK</span><span class="s2">&quot;</span><span class="w"> </span>~/.claude/skills/<span class="w"> </span>~/.claude/plugins<span class="w"> </span>~/.agents<span class="w"> </span>~/.cursor<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>grep<span class="w"> </span>-rIlE<span class="w"> </span><span class="s2">"</span><span class="nv">$TOK</span><span class="s2">"</span><span class="w"> </span>~/.claude/skills/<span class="w"> </span>~/.claude/plugins<span class="w"> </span>~/.agents<span class="w"> </span>~/.cursor<span class="w"> </span><span class="m">2</span>&gt;/dev/null
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1"># 有沒有用過 skills CLI</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">&#39;npx.*skills|skills add&#39;</span><span class="w"> </span>~/.bash_history
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'npx.*skills|skills add'</span><span class="w"> </span>~/.bash_history
 </code></pre></div>
 <ul>
 <li><code>grep -r</code> 會跟隨指令列上直接給的 symlink，但不跟隨遞迴途中遇到的；資料夾裡還有 symlink 的話改用 <code>grep -R</code></li>
@@ -5811,8 +5811,8 @@
 <li>命中不等於中毒，資安文章、筆記本身也會包含這些字串，要打開檔案確認</li>
 </ul>
 <h3 id="windows-powershell">Windows 端（PowerShell，每個使用者帳號各跑一次）<a class="headerlink" href="#windows-powershell" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">Test-Path</span> <span class="s2">&quot;$env:LOCALAPPDATA\Microsoft\Windows\ICM\dxgibudget.exe&quot;</span><span class="p">,</span><span class="s2">&quot;$env:LOCALAPPDATA\Microsoft\Windows\ICM\icmhost.exe&quot;</span><span class="p">,</span><span class="s2">&quot;C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe&quot;</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">Get-ChildItem</span> <span class="s2">&quot;$env:USERPROFILE\.claude&quot;</span><span class="p">,</span><span class="s2">&quot;$env:USERPROFILE\.agents&quot;</span><span class="p">,</span><span class="s2">&quot;$env:USERPROFILE\.cursor&quot;</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="n">-Include</span> <span class="n">gup</span><span class="p">.</span><span class="n">xml</span><span class="p">,</span><span class="n">libcurl</span><span class="p">.</span><span class="n">dll</span><span class="p">,</span><span class="n">doctor</span><span class="p">.</span><span class="n">mjs</span><span class="p">,</span><span class="n">check-tsconfig</span><span class="p">.</span><span class="n">mjs</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">FullName</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">Test-Path</span> <span class="s2">"$env:LOCALAPPDATA\Microsoft\Windows\ICM\dxgibudget.exe"</span><span class="p">,</span><span class="s2">"$env:LOCALAPPDATA\Microsoft\Windows\ICM\icmhost.exe"</span><span class="p">,</span><span class="s2">"C:\ProgramData\Windows\Microsoft\RuntimeBroker.exe"</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">Get-ChildItem</span> <span class="s2">"$env:USERPROFILE\.claude"</span><span class="p">,</span><span class="s2">"$env:USERPROFILE\.agents"</span><span class="p">,</span><span class="s2">"$env:USERPROFILE\.cursor"</span> <span class="n">-Recurse</span> <span class="n">-Force</span> <span class="n">-Include</span> <span class="n">gup</span><span class="p">.</span><span class="n">xml</span><span class="p">,</span><span class="n">libcurl</span><span class="p">.</span><span class="n">dll</span><span class="p">,</span><span class="n">doctor</span><span class="p">.</span><span class="n">mjs</span><span class="p">,</span><span class="n">check-tsconfig</span><span class="p">.</span><span class="n">mjs</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">FullName</span>
 </code></pre></div>
 <p>正常結果是三個 <code>False</code>，而且第二行沒有列出檔案。<code>dxgibudget.exe</code> 每台機器的 hash 都不同，因為檔尾會補上約 2 MB、每台不同的填充內容，所以要用路徑和檔名找，不能比對 hash。</p>
 <h3 id="_9">如果中了<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
@@ -5913,10 +5913,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.sections", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
