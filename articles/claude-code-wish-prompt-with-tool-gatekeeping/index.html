@@ -1045,6 +1045,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claude-code-skill-change-blind-eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    改 skill 有沒有變好？用固定考題加盲測判分來量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5763,7 +5791,7 @@
 <li><strong>大膽的目標一定要配三樣東西</strong>：不能碰的底線（各附原因）、結果只有「過或不過」的工具裁判（測試、量測腳本、掃描）、把這次的檢查留進 CI</li>
 <li><strong>提示詞只寫「要什麼、不能動什麼、誰來裁判」，不寫步驟</strong>。固定六段：目標、同時、背景、動手前、底線、完成時</li>
 <li><strong>大願比較貴</strong>，只在結果量得出來、有測試、試錯便宜，而且有更好的做法可換時才值得</li>
-<li>包成 Claude Code skill 之後，打 <code>/wish</code> 加一段口語需求，它會整理成提示詞給你看，同意後才執行</li>
+<li>包成 Claude Code skill 之後，打 <code>/wish</code> 加一段口語需求，它會先問該由你決定的事，再整理成提示詞給你看，同意後才執行</li>
 </ul>
 <h2 id="_2">背景<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>對 AI 寫程式下指令時，很容易只講「幫我弄快一點」這種保守的說法，得到的也只是小修。中文圈把相反的做法叫「許願式提示詞」，英文是 delusional prompting：把目標訂到聽起來有點離譜，逼模型重新檢查演算法、整條呼叫鏈和當初的假設。</p>
@@ -5938,7 +5966,7 @@
 <p>把這套做法包成 Claude Code skill（<code>~/.claude/skills/wish/SKILL.md</code>）時做的取捨：</p>
 <ul>
 <li><strong>整理完先給使用者看，同意才執行</strong>。提示詞放在可複製的程式碼區塊，後面列出哪些數字、底線、守門方式是模型補的</li>
-<li><strong>資訊不夠時不反問</strong>。用合理的假設補上並列出來；只有底線猜錯會造成收不回來的後果時才先問</li>
+<li><strong>會改變目標、範圍或底線的決定先問，其他的不問</strong>。查得到的事實自己查，數字和技術選擇自己定並列進假設；沒有決定要問就直接寫。第一版的規則是「資訊不夠時不反問，用假設補上」，實測 10 個該由使用者決定的事，兩個模型分別有 7 個和 9 個沒等使用者回答就寫進提示詞，所以改掉。代價是來回次數變多，測法見<a href="../claude-code-skill-change-blind-eval/">用固定考題加盲測判分來量 skill</a></li>
 <li><strong>拉高的是目標的程度，不是範圍</strong>。要報名頁在手機上好用，可以訂成「任何 320px 以上的螢幕都不需要橫向捲動」，不能變成順便重做整個網站</li>
 <li><strong>基準值不由模型編</strong>。不知道現況多慢，就交給「動手前」那一步量出來</li>
 <li><strong>把模糊的詞換成行話，並用一句話解釋</strong>。提示詞用得出多精確的詞，結果的上限就在哪裡</li>
@@ -5974,7 +6002,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume 8affd0b9-9942-414a-9f2a-4009c89e26e3</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume dffe761f-60ef-4218-9b7b-98d8693a8277</code></p>
 </div>
 
 

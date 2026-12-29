@@ -1073,6 +1073,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claude-code-skill-change-blind-eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    改 skill 有沒有變好？用固定考題加盲測判分來量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5857,7 +5885,7 @@
 </ul>
 <p>被問的人也有責任。一路回答「同意」，得到的只是 AI 寫的計畫，看起來比實際上更確定。不知道就說不知道，那通常代表該做原型了。</p>
 <h2 id="_6">反問，還是用假設補上<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p>這跟<a href="../claude-code-wish-prompt-with-tool-gatekeeping/">許願式提示詞</a>的做法相反。那邊為了省事，資訊不夠時用合理的假設補上，再列出來讓人改。兩種做法各有適合的情況：</p>
+<p>另一種做法是資訊不夠時用合理的假設補上，再列出來讓人改，比較省事。<a href="../claude-code-wish-prompt-with-tool-gatekeeping/">許願式提示詞</a>的 skill 原本這樣做，實測後改成先問決定。兩種做法各有適合的情況：</p>
 <table>
 <thead>
 <tr>
@@ -5933,12 +5961,21 @@
 <h2 id="skill">自己的 skill 要用這套訪談時<a class="headerlink" href="#skill" title="Permanent link">&para;</a></h2>
 <p>原文件建議從自己的 skill 呼叫 <code>grilling</code>，不要另外寫一套。但同一份文件也承認，skill 點名另一個 skill 時不保證真的會載入，這是還沒修好的已知問題。徵兆是 AI 一次把問題全部丟出來，而且沒有附建議答案。</p>
 <p>所以有兩種選擇：呼叫它，並在執行時確認有載入；或把核心的幾句話直接寫進自己的 skill，代價是原版更新時要自己跟。</p>
+<p>實際試過第二種，把規則濃縮成四段寫進一個 skill。測試下來，這幾句的寫法有差：</p>
+<ul>
+<li><strong>舉例說明什麼算決定</strong>，例如「哪些現有行為要留、收不回來的動作做不做、新舊直接切換還是並行」。數字訂多高、用什麼技術做，則明講不算決定</li>
+<li><strong>寫明「你覺得答案明顯也不能自己選」</strong>。模型漏問時，常見的情況是它覺得答案很明顯，就把預設值寫進回述，沒有做成題目</li>
+<li><strong>限制每輪題數時，要寫「超過的留下一輪，不能替他定」</strong>。寫成「其餘自己定」，模型就會把該問的決定也定掉</li>
+<li><strong>寫明「沒有決定要問就一題都不問」</strong>，避免小事也被訪談</li>
+</ul>
+<p>測試方法和數字見<a href="../claude-code-skill-change-blind-eval/">用固定考題加盲測判分來量 skill</a>。</p>
 <h2 id="_8">來源與查證狀況<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>grilling 的內容</strong>：2026-12-28 讀過 <a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md">SKILL.md</a>、<a href="https://github.com/mattpocock/skills/blob/main/docs/productivity/grilling.md">grilling 說明</a>和 <a href="https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md">grill-me 說明</a>原文。這個 skill 還在頻繁更新，用之前先看現行版本</li>
 <li><strong>概念分類與「寫一本書」的例子</strong>：取自 kevcltsai 的<a href="https://kevcltsai.github.io/vam-shared-maps/maps/ai_efficient_prompts.html">寫 AI skill 時可以借用的概念</a>，用自己的話改寫。那張圖的設計樹卡片寫的是一次問一個，和 <code>grilling</code> 現行的一輪一批不同</li>
 <li><strong>整理者的判斷</strong>：「反問，還是用假設補上」的對照表、可直接用的指令，以及最後一節的兩種選擇</li>
-<li><strong>沒有驗證</strong>：沒有實際跑過 <code>grilling</code>，也沒有量測這些概念詞對輸出品質的影響</li>
+<li><strong>測過的部分</strong>：把設計樹的問法寫進另一個 skill 之後的行為，8 條需求、兩個模型各跑一次，樣本很小</li>
+<li><strong>沒有驗證</strong>：沒有實際跑過 <code>grilling</code> 本身，也沒有單獨量測每個概念詞、每一句規則各貢獻多少</li>
 </ul>
 
 
@@ -5958,7 +5995,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume 5acf3ea2-3c00-44e8-9fa3-33bdb61d0e21</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume dffe761f-60ef-4218-9b7b-98d8693a8277</code></p>
 </div>
 
 

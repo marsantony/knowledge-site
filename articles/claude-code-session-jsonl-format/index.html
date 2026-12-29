@@ -517,6 +517,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#subagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        讀 subagent 的對話
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1010,6 +1021,34 @@
     
   
     電腦裡為什麼有兩份 Claude Code：VS Code 擴充和終端機各一份
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claude-code-skill-change-blind-eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    改 skill 有沒有變好？用固定考題加盲測判分來量
   
 
     
@@ -5640,6 +5679,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#subagent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        讀 subagent 的對話
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5752,6 +5802,14 @@
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">content</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">,</span> <span class="p">[])</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">return</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"type"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"tool_result"</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">content</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="nb">dict</span><span class="p">))</span>
 </code></pre></div>
+<h2 id="subagent">讀 subagent 的對話<a class="headerlink" href="#subagent" title="Permanent link">&para;</a></h2>
+<p>以下在 Claude Code 2.1.358 確認過。這是內部格式，沒有文件保證，升級後要重新確認。</p>
+<ul>
+<li>背景 subagent 的 <code>.output</code> 檔是 symlink，指向 <code>&lt;session-uuid&gt;/subagents/agent-&lt;agent-id&gt;.jsonl</code>，內容是同一份 JSONL</li>
+<li>subagent 交回的最終訊息不在 <code>text</code> block，而是名為 <code>SubagentHandback</code> 的 <code>tool_use</code>，內容在 <code>input.message</code></li>
+<li>用 SendMessage 傳給它的後續訊息是 <code>user</code> entry，<code>message.content</code> 是字串，開頭帶 <code>The coordinator sent a message while you were working:</code>，結尾也有一句系統加的話，匯出時要去掉</li>
+<li>想確認 Agent 工具的 <code>model</code> 參數有沒有生效，看 <code>assistant</code> entry 的 <code>message.model</code></li>
+</ul>
 <h2 id="_3">常見陷阱<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
 <li>User 訊息中會混入 <code>&lt;system-reminder&gt;</code>、<code>&lt;ide_opened_file&gt;</code> 等系統標籤，匯出時需要用 regex 清除</li>
@@ -5793,7 +5851,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume ebc43c6e-1a8f-48c8-9e34-417081ce9faf</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume dffe761f-60ef-4218-9b7b-98d8693a8277</code></p>
 </div>
 
 
