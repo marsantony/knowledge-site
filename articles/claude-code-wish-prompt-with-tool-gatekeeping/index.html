@@ -5971,7 +5971,7 @@
 <li><strong>基準值不由模型編</strong>。不知道現況多慢，就交給「動手前」那一步量出來</li>
 <li><strong>把模糊的詞換成行話，並用一句話解釋</strong>。提示詞用得出多精確的詞，結果的上限就在哪裡</li>
 <li><strong>拿掉「請仔細思考」「務必不要出錯」和全大寫的強調</strong>。這類叮嚀不增加資訊，在新的模型上還會造成過度小心。Anthropic 的提示詞文件也建議偏好一般性指令、移除過度提示</li>
-<li><strong>確認規則不因許願而放寬</strong>。push、刪除、花錢的呼叫仍然逐次確認，這幾項直接寫在 skill 內文，換到別的專案也成立</li>
+<li><strong>確認規則不因許願而放寬</strong>。push、刪除、花錢的呼叫、用使用者帳號對外發請求，仍然逐次確認。skill 內文列出這幾項，但寫的是「照 CLAUDE.md 逐次取得同意」，所以要搭配 <code>CLAUDE.md</code> 裡的對應規則。自己的 <code>CLAUDE.md</code> 沒有這條時，把 skill 裡那句改成「每次都先取得使用者同意」</li>
 <li><strong>不設 <code>allowed-tools</code></strong>，skill 啟用時不預先核准任何工具</li>
 <li><strong>交付時提醒成本</strong>，題目看起來沒有別的做法可換時也講出來，讓使用者決定要不要降回普通需求</li>
 </ul>
