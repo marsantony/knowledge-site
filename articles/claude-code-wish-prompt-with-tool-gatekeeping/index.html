@@ -491,7 +491,7 @@
   <span class="md-ellipsis">
     
   
-    Claude Code 自訂指令：Skill vs Plugin
+    Skill 還是 Plugin：自己用、分享給別人各該選哪個
   
 
     
@@ -973,6 +973,17 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
+        同一個想法的後續版本
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
         來源與查證狀況
       
     </span>
@@ -1060,6 +1071,34 @@
     
   
     改 skill 有沒有變好？用固定考題加盲測判分來量
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claude-code-creator-12-habits-2026-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Claude Code 作者的 12 個習慣（2026-12），哪些和寫提示詞有關
   
 
     
@@ -5726,6 +5765,17 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
+        同一個想法的後續版本
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
         來源與查證狀況
       
     </span>
@@ -5976,12 +6026,50 @@
 <li><strong>交付時提醒成本</strong>，題目看起來沒有別的做法可換時也講出來，讓使用者決定要不要降回普通需求</li>
 </ul>
 <p>一個實作上的觀察：在 VS Code 擴充套件裡，新的 <code>SKILL.md</code> 放進 skills 目錄後，同一個 session 的可用 skill 清單就出現了它，不必重開。</p>
-<h2 id="_6">來源與查證狀況<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">同一個想法的後續版本<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>「把目標訂得比你敢要的更高」在一個月內出現了三個公開版本：</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>誰</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-28</td>
+<td>Lauren Tan（@poteto）</td>
+<td>直接把目標訂到有點離譜，例如快 100 倍</td>
+</tr>
+<tr>
+<td>2026-12-13</td>
+<td>Tobi Lütke，在 David Senra 的 podcast</td>
+<td>告訴模型「一位很強的工程師朋友看過，說這裡藏著 10 倍的加速，我找不到」。轉述的說法是模型常回來道歉，說只找到 6 倍</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Theo（@theo）</td>
+<td>一串十個可以直接貼的提示詞，其中一個註明受 Tobi 啟發：開一個新的 thread 去找那個「朋友找到的 10 倍」，停下來時回它「這些都不是朋友找到的那個，繼續找」</td>
+</tr>
+</tbody>
+</table>
+<p>後兩個版本編了一個前提（那位朋友並不存在），這篇的做法則是明講數字是方向。有人回報過編出來的前提被模型識破，還通知其他 agent 不必找了；這只有一則貼文，沒有對話紀錄。也沒有看到有人實測比較兩種寫法，所以分不出哪一種有效，這裡維持明講的寫法。</p>
+<p>Theo 那串裡有幾個寫法和這篇的六段相容，目標屬於開放式的「找出所有能改進的地方」時可以借用：</p>
+<ul>
+<li><strong>停止條件</strong>：連續兩輪都找不到值得做的就停</li>
+<li><strong>拆小並排序</strong>：每個改進一個小 PR，標出效益大小和風險（高、中、低），效益大風險低的排前面</li>
+<li><strong>先量再說</strong>：<code>No number, no theory</code>，沒有量測數字就不提方案</li>
+<li><strong>測壞情況</strong>：除了固定的一份輸入，也測資料量很大、網路很慢、連線中斷的情況</li>
+<li><strong>等人的清單</strong>：動到帳單、權限、資料遷移、刪資料的一律等人決定</li>
+</ul>
+<h2 id="_7">來源與查證狀況<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Lauren Tan 的貼文</strong>：<a href="https://x.com/poteto/status/2126754224843473374">2026-11-28</a>（delusional）與 <a href="https://x.com/poteto/status/2127183911050690606">2026-11-29</a>（be empirical）依先前的查證紀錄，於 2026-12-26 核對過原文；寫這篇時沒有重讀貼文，只在 2026-12-28 以一篇<a href="https://blog.qiaomu.ai/delusional-prompts-poteto-xqc">中文轉述</a>交叉比對，引文和四個例子一致</li>
 <li><strong>實測數字</strong>：取自 <a href="https://tabishapps.com/blog/claude-code-prompts-100x-faster/">Tabish Hassan 的文章</a>，沒有重現</li>
 <li><strong>提示詞寫法的依據</strong>：<a href="https://platform.claude.com/docs/zh-TW/build-with-claude/prompt-engineering/claude-prompting-best-practices">Claude 提示最佳實踐</a>、<a href="https://code.claude.com/docs/zh-TW/prompt-library">Claude Code 提示詞庫</a>。前者頁面很長，只讀到前六成的原文</li>
 <li><strong>整理者的判斷</strong>：「誰來守門」的搭配、適用時機、六段範本是整理出來的，不是原作者的原話</li>
+<li><strong>後續版本</strong>（2026-12-29 查閱）：Theo 的串讀的是兩份逐字抄錄（<a href="https://threadnavigator.com/thread/2136193752117252340/">ThreadNavigator</a>、<a href="https://flaviocopes.com/coding-agent-prompts/">Flavio Copes 的整理</a>），內容一致，沒有直接讀 X 上的原串。Tobi 的說法只讀到轉述，沒有聽 podcast 原音。三個日期中，11-28 和 12-24 由貼文編號換算，12-13 是 podcast 的發布日。前提被識破的回報取自 <a href="https://digg.com/ai/23fi49fp">Digg 的整理</a></li>
 <li><strong>沒有查到</strong>：「大膽許願法」這個詞本身的出處。搜尋結果裡最接近的是「許願式提示詞」</li>
 </ul>
 
@@ -6002,7 +6090,7 @@
                 
 
 <div class="session-reference">
-  <p class="session-text">📎 源對話：<code>claude --resume dffe761f-60ef-4218-9b7b-98d8693a8277</code></p>
+  <p class="session-text">📎 源對話：<code>claude --resume f845d03b-9f42-47d7-a563-3538da5233f4</code></p>
 </div>
 
 
